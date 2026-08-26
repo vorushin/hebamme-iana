@@ -2,6 +2,8 @@
   "use strict";
 
   var LANGS = ["de", "en", "uk", "ru"];
+  /* URL directory per language; Ukrainian lives under /ukr/ (its ISO code stays "uk") */
+  var DIRS = { de: "", en: "en/", uk: "ukr/", ru: "ru/" };
   var STRINGS = {
     de: { text: "Diese Website gibt es auch auf Deutsch.", link: "Zu Deutsch wechseln", close: "Hinweis schliessen" },
     en: { text: "This website is also available in English.", link: "Switch to English", close: "Dismiss" },
@@ -14,13 +16,13 @@
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-  /* '/en/' -> '/', '/hebamme-iana/uk/index.html' -> '/hebamme-iana/' */
+  /* '/en/' -> '/', '/hebamme-iana/ukr/index.html' -> '/hebamme-iana/' */
   function siteBase() {
     return location.pathname
-      .replace(/(?:en|uk|ru)\/(?:index\.html)?$/, "")
+      .replace(/(?:en|ukr|ru)\/(?:index\.html)?$/, "")
       .replace(/index\.html$/, "");
   }
-  function pathFor(lang) { return siteBase() + (lang === "de" ? "" : lang + "/"); }
+  function pathFor(lang) { return siteBase() + DIRS[lang]; }
   function pageLang() { return (document.documentElement.lang || "de").slice(0, 2); }
 
   function initLangBanner(preferred) {

@@ -11,7 +11,8 @@ Static site, no build step. Push to `main` → GitHub Pages deploys.
 |------------------|--------------------------------------|
 | `index.html`     | German (source of truth)             |
 | `en/index.html`  | English                              |
-| `uk/index.html`  | Ukrainian                            |
+| `ukr/index.html` | Ukrainian                            |
+| `uk/index.html`  | redirect stub to `/ukr/` (old URL)   |
 | `ru/index.html`  | Russian                              |
 | `css/style.css`  | shared stylesheet                    |
 | `js/lang.js`     | language switcher memory + first-visit suggestion banner |
@@ -26,4 +27,4 @@ translations — all four files share the same structure section by section.
 
     python3 -m http.server 8000
 
-Then open http://localhost:8000 (language pages: /en/, /uk/, /ru/).
+Then open http://localhost:8000 (language pages: /en/, /ukr/, /ru/).
